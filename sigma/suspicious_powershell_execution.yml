@@ -1,0 +1,35 @@
+title: Suspicious PowerShell Execution
+id: 9b2d1b58-72c9-4dd2-82a6-0a6f9b70a001
+status: experimental
+description: Detects suspicious PowerShell command-line behavior such as encoded content or execution-policy bypass indicators.
+author: Mohamed Abushadi
+date: 2026-05-16
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  selection_image:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  selection_cli:
+    CommandLine|contains:
+      - '-EncodedCommand'
+      - '-enc'
+      - 'ExecutionPolicy Bypass'
+      - '-NoProfile'
+  condition: selection_image and selection_cli
+fields:
+  - UtcTime
+  - Computer
+  - User
+  - Image
+  - ParentImage
+  - CommandLine
+falsepositives:
+  - Legitimate administration scripts
+  - Endpoint management tools
+level: medium
+tags:
+  - attack.execution
+  - attack.t1059.001

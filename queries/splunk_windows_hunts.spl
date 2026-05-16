@@ -1,0 +1,29 @@
+# Splunk Windows Hunt Queries
+# These queries are examples for defensive investigation practice.
+
+# 1. Suspicious PowerShell process creation
+index=windows (EventCode=4688 OR EventCode=1)
+(Image="*\powershell.exe" OR New_Process_Name="*\powershell.exe")
+(CommandLine="*EncodedCommand*" OR CommandLine="*-enc*" OR CommandLine="*ExecutionPolicy Bypass*" OR CommandLine="*-NoProfile*")
+| table _time host user EventCode Image New_Process_Name ParentImage CommandLine
+
+# 2. PowerShell network connections
+index=windows EventCode=3 Image="*\powershell.exe"
+| table _time host user Image DestinationIp DestinationPort
+
+# 3. Defender tampering registry activity
+index=windows EventCode=13 TargetObject="*Windows Defender*"
+| table _time host user Image TargetObject Details
+
+# 4. New local user creation
+index=windows EventCode=4720
+| table _time host SubjectUserName TargetUserName
+
+# 5. User added to local Administrators group
+index=windows EventCode=4732
+| table _time host SubjectUserName MemberName TargetUserName
+
+# 6. Suspicious service installed
+index=windows EventCode=7045
+(Service_File_Name="*\AppData\*" OR Service_File_Name="*\Temp\*" OR Service_File_Name="*\Downloads\*")
+| table _time host Service_Name Service_File_Name Account_Name

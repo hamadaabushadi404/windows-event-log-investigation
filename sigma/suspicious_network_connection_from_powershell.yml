@@ -1,0 +1,49 @@
+title: Suspicious Network Connection From PowerShell
+id: 3b625860-c9ae-46f4-ae8d-7a70c3b0a004
+status: experimental
+description: Detects PowerShell initiating a network connection.
+author: Mohamed Abushadi
+date: 2026-05-16
+logsource:
+  product: windows
+  category: network_connection
+detection:
+  selection:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  filter_internal:
+    DestinationIp|startswith:
+      - '10.'
+      - '172.16.'
+      - '172.17.'
+      - '172.18.'
+      - '172.19.'
+      - '172.20.'
+      - '172.21.'
+      - '172.22.'
+      - '172.23.'
+      - '172.24.'
+      - '172.25.'
+      - '172.26.'
+      - '172.27.'
+      - '172.28.'
+      - '172.29.'
+      - '172.30.'
+      - '172.31.'
+      - '192.168.'
+  condition: selection and not filter_internal
+fields:
+  - UtcTime
+  - Computer
+  - User
+  - Image
+  - DestinationIp
+  - DestinationPort
+falsepositives:
+  - Approved administration scripts
+  - Cloud automation scripts
+level: medium
+tags:
+  - attack.command_and_control
+  - attack.t1071

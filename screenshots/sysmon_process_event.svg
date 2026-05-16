@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="650" viewBox="0 0 1200 650">
+  <rect width="1200" height="650" fill="#f5f5f5"/>
+  <rect x="30" y="30" width="1140" height="590" rx="14" fill="#ffffff" stroke="#cccccc"/>
+  <text x="60" y="75" font-family="Arial" font-size="30" font-weight="bold" fill="#333333">Sysmon Event ID 1 - Process Creation</text>
+  <text x="60" y="112" font-family="Arial" font-size="18" fill="#666666">Host: WIN-HR-07 | User: HRUser</text>
+  <rect x="60" y="145" width="1080" height="390" rx="10" fill="#f8f9fa" stroke="#dddddd"/>
+  <g font-family="Arial" font-size="18" fill="#333333">
+    <text x="90" y="190" font-weight="bold">UtcTime:</text><text x="270" y="190">2026-05-16 09:14:24</text>
+    <text x="90" y="235" font-weight="bold">Image:</text><text x="270" y="235">C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe</text>
+    <text x="90" y="280" font-weight="bold">CommandLine:</text><text x="270" y="280">powershell.exe -NoProfile -ExecutionPolicy Bypass -EncodedCommand &lt;REDACTED_BASE64&gt;</text>
+    <text x="90" y="325" font-weight="bold">ParentImage:</text><text x="270" y="325">C:\Windows\explorer.exe</text>
+    <text x="90" y="370" font-weight="bold">Hash:</text><text x="270" y="370">SHA256:0d4a2d8cf7a4ef2d193fcfbe2285a0fe99d3a8d648a7b0fe3ac9c4f42e1bd435</text>
+    <text x="90" y="415" font-weight="bold">MITRE:</text><text x="270" y="415">T1059.001 - PowerShell</text>
+    <text x="90" y="460" font-weight="bold">Analyst Note:</text><text x="270" y="460">Suspicious command-line parameters require escalation and correlation.</text>
+  </g>
+  <rect x="60" y="560" width="1080" height="35" rx="8" fill="#e7f3ff"/>
+  <text x="80" y="584" font-family="Arial" font-size="16" fill="#333333">This is a simulated screenshot for defensive portfolio documentation.</text>
+</svg>
